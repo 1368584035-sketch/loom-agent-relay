@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Loom</title>
+  <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="../dist/ui/renderer.mjs"></script>
+</head>
+<body>
+  <!-- Reicon 079eab0 Outline and Lucide book-open. A 2-unit stroke renders at 1.5px in the 18px drawing area. -->
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-settings" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+      <path d="M12 16.5C14.4853 16.5 16.5 14.4853 16.5 12C16.5 9.51472 14.4853 7.5 12 7.5C9.51472 7.5 7.5 9.51472 7.5 12C7.5 14.4853 9.51472 16.5 12 16.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2 12H7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17 12H22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+      <path d="M22 11V17C22 21 21 22 17 22H7C3 22 2 21 2 17V7C2 3 3 2 7 2H8.5C10 2 10.33 2.44 10.9 3.2L12.4 5.2C12.78 5.7 13 6 14 6H17C21 6 22 7 22 11Z" stroke="currentColor" stroke-miterlimit="10"/>
+      <path d="M8 2H17C19 2 20 3 20 5V6.38" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+      <polyline points="20.3333 8.6666 12 17 3.6667 8.6666" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      </polyline>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+      <path d="M6 12H18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 18V6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-folder-plus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 7V5a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>
+      <path d="M12 10v6m-3-3h6"/>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6h16M9 6V4h6v2M6 6l1 14h10l1-14m-8 4v6m4-6v6"/>
+    </symbol>
+    <symbol id="icon-file-text" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+      <path d="M21 7V17C21 20 19.5 22 16 22H8C4.5 22 3 20 3 17V7C3 4 4.5 2 8 2H16C19.5 2 21 4 21 7Z" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14.5 4.5V6.5C14.5 7.6 15.4 8.5 16.5 8.5H18.5" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 13H12" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 17H16" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+      <path d="M18.0701 9.57L12.0001 3.5L5.93005 9.57" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 20.4999V3.66992" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-panel-right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+      <path d="M21.97 15V9C21.97 4 19.97 2 14.97 2H8.96997C3.96997 2 1.96997 4 1.96997 9V15C1.96997 20 3.96997 22 8.96997 22H14.97C19.97 22 21.97 20 21.97 15Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14.97 2V22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.96997 9.43994L10.53 11.9999L7.96997 14.5599" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-panel-left" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="3" width="20" height="18" rx="4"/><path d="M9 3v18"/>
+    </symbol>
+    <symbol id="icon-at-sign" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+      <ellipse cx="11.8333" cy="11.8333" rx="3.8333" ry="4.1667" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      </ellipse>
+      <path d="M 15.6666 7.6666 v 6.9106 c 0 2.072 3.1147 2.4293 4.7627 -0.372 1.3973 -2.3707 1.0547 -5.9867 -0.6907 -8.3653 -2.568 -3.5027 -8.5053 -4.812 -12.8173 -1.9173 -3.964 2.6613 -5.3747 8.044 -3.1853 12.3946 2.1667 4.3053 7.2533 6.392 11.8573 4.8347" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      </path>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+      <line x1="18.6666" y1="5.3333" x2="5.3333" y2="18.6666" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      </line>
+      <line x1="5.3333" y1="5.3333" x2="18.6666" y2="18.6666" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      </line>
+    </symbol>
+    <symbol id="icon-paintbrush" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+      <path d="M 9.2746 12.0586 L 18.0453 3.288 c 0.828 -0.828 2.172 -0.828 3 0 h 0 c 0.828 0.828 0.828 2.172 0 3 l -8.7706 8.7706" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      </path>
+      <path d="M 2.3333 19.608 c 3.604 1.0827 6.528 1.1733 8.9186 -1.2733 1.4413 -1.4467 1.4413 -3.7933 0 -5.2413 s -3.768 -1.4693 -5.2213 0 c -2.364 2.3893 -0.3 4.6587 -3.6973 6.5147 Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      </path>
+    </symbol>
+    <symbol id="icon-plug" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+      <path d="M 6.8053 11.6186 l 5.576 5.576 c 0.5213 0.5213 0.5213 1.3653 0 1.8853 l -0.3733 0.3733 c -2.06 2.06 -5.4013 2.06 -7.4613 0 h 0 c -2.06 -2.06 -2.06 -5.4013 0 -7.4613 l 0.3733 -0.3733 c 0.5213 -0.5213 1.3653 -0.5213 1.8853 0 Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      </path>
+      <line x1="2.3333" y1="21.6666" x2="4.5453" y2="19.4546" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      </line>
+      <line x1="7.9266" y1="12.74" x2="10" y2="10.6666" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      </line>
+      <line x1="11.26" y1="16.0733" x2="13.3333" y2="14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      </line>
+      <path d="M 11.6186 6.8053 l 5.576 5.576 c 0.5213 0.5213 1.3653 0.5213 1.8853 0 l 0.3733 -0.3733 c 2.06 -2.06 2.06 -5.4013 0 -7.4613 h 0 c -2.06 -2.06 -5.4013 -2.06 -7.4613 0 l -0.3733 0.3733 c -0.5213 0.5213 -0.5213 1.3653 0 1.8853 Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      </path>
+      <line x1="21.6666" y1="2.3333" x2="19.4546" y2="4.5453" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      </line>
+    </symbol>
+    <symbol id="icon-sliders-horizontal" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+      <path d="M18 7V17C18 17.62 17.98 18.17 17.91 18.66C17.62 21.29 16.38 22 13 22H11C7.62 22 6.38 21.29 6.09 18.66C6.02 18.17 6 17.62 6 17V7C6 6.38 6.02 5.83 6.09 5.34C6.38 2.71 7.62 2 11 2H13C16.38 2 17.62 2.71 17.91 5.34C17.98 5.83 18 6.38 18 7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6 17.0001C6 17.6201 6.02 18.1701 6.09 18.6601C5.95 18.6701 5.82 18.6701 5.67 18.6701H5.33C2.67 18.6701 2 18.0001 2 15.3301V8.67008C2 6.00008 2.67 5.33008 5.33 5.33008H5.67C5.82 5.33008 5.95 5.33008 6.09 5.34008C6.02 5.83008 6 6.38008 6 7.00008V17.0001Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22 8.67008V15.3301C22 18.0001 21.33 18.6701 18.67 18.6701H18.33C18.18 18.6701 18.05 18.6701 17.91 18.6601C17.98 18.1701 18 17.6201 18 17.0001V7.00008C18 6.38008 17.98 5.83008 17.91 5.34008C18.05 5.33008 18.18 5.33008 18.33 5.33008H18.67C21.33 5.33008 22 6.00008 22 8.67008Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-book-open" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+    <symbol id="icon-dashboard" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+      <rect x="3" y="3" width="8" height="8" rx="2"/><rect x="14" y="3" width="7" height="8" rx="2"/>
+      <rect x="3" y="14" width="8" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>
+    </symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none">
+      <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.7-4A8.5 8.5 0 1 1 21 11.5Z"/>
+    </symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none">
+      <path d="M10 3l2.1 6.9L19 12l-6.9 2.1L10 21l-2.1-6.9L1 12l6.9-2.1L10 3ZM19 3v6m-3-3h6m-3 10v5m-2.5-2.5h5"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none">
+      <circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.25 15.25 4.75 4.75"/>
+    </symbol>
+    <symbol id="icon-pencil" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M15 5l4 4M4 20l4.5-.8L20 7.7a2.8 2.8 0 0 0-4-4L4.5 15.2 4 20Z"/>
+    </symbol>
+    <symbol id="icon-brand" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M13 3.5 3.2 17.2A2.2 2.2 0 0 0 5 20.7h14.7a2.2 2.2 0 0 0 1.9-3.3l-3.4-5.8"/>
+      <path d="M12.3 8.6c.7 3.1 1.6 4 4.7 4.7-3.1.7-4 1.6-4.7 4.7-.7-3.1-1.6-4-4.7-4.7 3.1-.7 4-1.6 4.7-4.7Z" fill="currentColor" stroke="none"/>
+      <path d="M19.3 3.4v4.4m-2.2-2.2h4.4" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M4 12h15m-6-6 6 6-6 6"/>
+    </symbol>
+  </svg>
+  <div id="layout" class="app layout">
+    <nav class="rail" aria-label="主视图导航">
+      <div class="rail-pill">
+        <div class="rail-brand" role="img" aria-label="Loom"><svg class="icon" aria-hidden="true"><use href="#icon-brand"/></svg></div>
+        <div class="navigation" role="group" aria-label="视图切换">
+          <span class="selection-pill" aria-hidden="true"></span>
+          <button type="button" data-action="dashboard" class="nav icon-button" aria-pressed="false" aria-label="仪表盘" aria-keyshortcuts="Meta+1" title="仪表盘 (⌘1)"><svg class="icon" aria-hidden="true"><use href="#icon-dashboard"/></svg></button>
+          <button type="button" data-action="tasks" class="nav icon-button active" aria-pressed="true" aria-label="对话" aria-keyshortcuts="Meta+2" title="对话 (⌘2)"><svg class="icon" aria-hidden="true"><use href="#icon-message"/></svg></button>
+          <button type="button" data-action="roles" class="nav icon-button" aria-pressed="false" aria-label="职位" aria-keyshortcuts="Meta+3" title="职位 (⌘3)"><svg class="icon" aria-hidden="true"><use href="#icon-sparkles"/></svg></button>
+        </div>
+        <button type="button" data-action="command-palette" class="rail-action icon-button" aria-label="命令面板" aria-keyshortcuts="Meta+K" title="命令面板 (⌘K)"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg></button>
+      </div>
+      <div class="rail-foot">
+        <button type="button" data-action="demo" class="rail-action icon-button" title="打开示例项目" aria-label="打开示例项目"><svg class="icon" aria-hidden="true"><use href="#icon-book-open"/></svg></button>
+        <button type="button" data-action="settings" class="rail-action icon-button settings-trigger" aria-keyshortcuts="Meta+," title="设置 (⌘,)" aria-label="设置"><svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg></button>
+      </div>
+    </nav>
+    <div id="sidebar-slot" class="panel-slot sidebar-slot">
+    <aside id="project-sidebar" class="sidebar" aria-label="项目导航">
+      <div class="sidebar-traffic" aria-hidden="true"></div>
+      <div class="sidebar-content">
+        <div class="project-select">
+          <button type="button" data-action="project" class="quiet icon-button project-avatar" aria-label="打开项目文件夹" title="打开项目文件夹 (⌘O)"><svg class="icon" aria-hidden="true"><use href="#icon-folder"/></svg></button>
+          <div class="project-meta"><strong id="project-name">项目</strong><span id="project-subtitle" class="caption"></span></div>
+          <button type="button" data-action="project-options" class="square quiet" aria-label="管理项目" title="管理项目"><svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg></button>
+        </div>
+        <div class="sidebar-overview" role="group" aria-label="任务状态概览">
+          <button type="button" data-action="dashboard-filter" data-value="all" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-dashboard"/></svg><span>项目总览</span><span class="count-badge" id="sidebar-total"></span></button>
+          <button type="button" data-action="dashboard-filter" data-value="attention" aria-pressed="false"><span class="sidebar-dot attention" aria-hidden="true"></span><span>待处理</span><span class="count-badge" id="sidebar-attention"></span></button>
+          <button type="button" data-action="dashboard-filter" data-value="done" aria-pressed="false"><span class="sidebar-dot complete" aria-hidden="true"></span><span>已完成</span><span class="count-badge" id="sidebar-done"></span></button>
+        </div>
+        <div class="sidebar-section-head">
+          <h2>项目与对话</h2>
+          <button type="button" data-action="new-project" class="square quiet" title="新建项目" aria-label="新建项目"><svg class="icon" aria-hidden="true"><use href="#icon-folder-plus"/></svg></button>
+        </div>
+        <div class="task-tools">
+          <svg class="icon search-icon" aria-hidden="true"><use href="#icon-search"/></svg>
+          <input id="search" class="search" type="search" placeholder="搜索对话" aria-label="搜索对话">
+        </div>
+        <nav id="task-list" aria-label="项目与对话"></nav>
+      </div>
+    </aside>
+    </div>
+    <div id="sidebar-splitter" class="panel-splitter sidebar-splitter" role="separator" tabindex="0" aria-orientation="vertical"
+      aria-controls="project-sidebar" aria-label="调整项目栏宽度" title="拖动调整项目栏宽度，双击恢复默认"></div>
+
+    <div class="workspace">
+      <header class="toolbar">
+        <div class="toolbar-main">
+          <button type="button" data-action="toggle-sidebar" class="quiet icon-button panel-toggle" aria-controls="project-sidebar"
+            aria-expanded="true" aria-label="隐藏项目栏" title="隐藏项目栏"><svg class="icon" aria-hidden="true"><use href="#icon-panel-left"/></svg></button>
+          <span id="window-title" aria-hidden="true">对话</span>
+          <span id="mode" class="small-tag" hidden></span>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" data-action="toggle-inspector" class="quiet pill-button" aria-controls="inspector" aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="#icon-panel-right"/></svg><span>任务详情</span></button>
+        </div>
+      </header>
+      <div id="stage-body" class="stage-body">
+        <main class="main">
+          <section id="dashboard-view" class="dashboard-view" hidden aria-label="项目仪表盘"></section>
+        <section id="task-view" class="task-view" aria-label="接力对话">
+          <div id="history" class="history" tabindex="0" aria-label="任务过程">
+            <div id="transcript" class="transcript"></div>
+          </div>
+          <form id="composer" class="composer">
+            <div id="mentions" class="mentions" hidden role="group" aria-label="选择职位">
+              <div class="mentions-surface">
+                <div class="mention-options">
+                  <span class="mention-highlight" hidden aria-hidden="true"></span>
+                  <div id="mention-items"></div>
+                </div>
+              </div>
+            </div>
+            <div class="compose-box">
+              <div id="queued-jobs" class="queued-jobs" aria-label="待发队列" hidden></div>
+            <div id="draft-attachments" class="draft-attachments" role="group" aria-label="待发送附件" hidden></div>
+              <div id="drop-label" class="drop-label" aria-hidden="true" hidden>松手添加文件到这条对话</div>
+              <label class="sr-only" for="request">要交给职位的任务</label>
+              <textarea id="request" rows="2" placeholder="输入 @ 选择职位，写下这棒要做什么…"></textarea>
+              <div class="compose-footer">
+                <div class="compose-target">
+                  <button type="button" class="quiet attach-button" data-action="choose-attachments" title="添加附件，也可把文件拖进窗口" aria-label="添加附件"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg><span>附件</span></button>
+                  <button type="button" class="at-button icon-button" data-action="mention" aria-label="选择职位" aria-controls="mentions" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-at-sign"/></svg></button>
+                  <span id="binding">选择职位</span>
+                </div>
+                <button id="send" class="primary" type="submit">派活<svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg></button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section id="role-view" class="role-view" hidden aria-label="职位工牌">
+          <div class="roles-header">
+            <div class="roles-title-group">
+              <h1>职位工牌</h1>
+              <div class="hero-tabs" id="role-filters" role="group" aria-label="按引擎查看职位">
+                <button type="button" data-action="role-filter" data-value="all" aria-pressed="true">全部职位</button>
+                <button type="button" data-action="role-filter" data-value="agy" aria-pressed="false">Antigravity</button>
+                <button type="button" data-action="role-filter" data-value="codex" aria-pressed="false">Codex</button>
+              </div>
+            </div>
+            <button type="button" class="primary pill-button" data-action="new-role"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>新建职位</button>
+          </div>
+          <div id="role-grid" class="role-grid"></div>
+        </section>
+        </main>
+        <div id="inspector-slot" class="panel-slot inspector-slot">
+          <aside id="inspector" class="inspector" aria-label="任务详情"></aside>
+        </div>
+        <div id="inspector-splitter" class="panel-splitter inspector-splitter" role="separator" tabindex="0" aria-orientation="vertical"
+          aria-controls="inspector" aria-label="调整任务详情宽度" title="拖动调整任务详情宽度，双击恢复默认"></div>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+    <div class="settings-header">
+      <h2 id="settings-title">设置</h2>
+      <button type="button" class="quiet icon-button" data-settings-close aria-label="关闭设置"><svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg></button>
+    </div>
+    <div class="settings-body">
+      <nav class="settings-groups" aria-label="设置分组">
+        <span class="selection-pill" aria-hidden="true"></span>
+        <button type="button" data-settings-group="appearance" aria-controls="settings-appearance" aria-current="true"><svg class="icon" aria-hidden="true"><use href="#icon-paintbrush"/></svg>外观</button>
+        <button type="button" data-settings-group="connection" aria-controls="settings-connection"><svg class="icon" aria-hidden="true"><use href="#icon-plug"/></svg>连接</button>
+        <button type="button" data-settings-group="general" aria-controls="settings-general"><svg class="icon" aria-hidden="true"><use href="#icon-sliders-horizontal"/></svg>通用与关于</button>
+      </nav>
+      <div class="settings-content" id="settings-content">
+        <p id="settings-warning" role="status"></p>
+        <div id="settings-panels"></div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="command-dialog" aria-label="命令面板">
+    <div class="command-content">
+      <label class="sr-only" for="command-search">搜索命令</label>
+      <input id="command-search" type="search" placeholder="搜索任务、职位或命令" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results" autocomplete="off">
+      <div id="command-results" role="listbox" aria-label="命令结果"></div>
+      <p id="command-empty" role="status" hidden>没有匹配的命令</p>
+    </div>
+  </dialog>
+  <aside class="artifact-drawer" aria-labelledby="artifact-title" hidden>
+    <div class="artifact-drawer-content">
+      <header class="drawer-header">
+        <div><h2 id="artifact-title">产物</h2><p id="artifact-meta" class="muted"></p></div>
+        <button id="artifact-close" type="button" class="quiet icon-button" aria-label="关闭产物审查" title="关闭产物审查"><svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg></button>
+        <div class="drawer-toolbar">
+          <div role="group" aria-label="产物视图" class="drawer-segments">
+            <button type="button" id="artifact-read" aria-pressed="true">阅读</button>
+            <button type="button" id="artifact-diff" aria-pressed="false">版本对比</button>
+          </div>
+          <button id="artifact-finder" type="button" class="quiet">在访达中显示</button>
+        </div>
+        <p id="artifact-notice" role="status" hidden></p>
+      </header>
+      <div class="drawer-reading">
+        <nav id="artifact-outline" aria-label="产物大纲" hidden></nav>
+        <div id="artifact-body" class="markdown" tabindex="0" aria-label="产物正文"></div>
+        <div id="artifact-changes" tabindex="0" aria-label="产物版本差异" hidden></div>
+      </div>
+      <button id="artifact-quote" type="button" class="quote-popover" hidden>引用到输入框</button>
+    </div>
+  </aside>
+  <div id="toast" role="status" class="toast" data-visible="false"></div>
+</body>
+</html>
