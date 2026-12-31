@@ -68,8 +68,8 @@ test("blocks identify partially written fences, nested lists, and tables", () =>
   assert.equal(document.querySelectorAll("pre")[0].children[0].children[0], "let result");
 });
 
-test("research report prefixes render identically and preserve stable nodes", () => {
-  const sample = fs.readFileSync(path.join(__dirname, "../../tasks/04-第四轮优化/01-gemini-research.md"), "utf8");
+test("design document prefixes render identically and preserve stable nodes", () => {
+  const sample = fs.readFileSync(path.join(__dirname, "../DESIGN.md"), "utf8").repeat(6);
   const source = "# 首段\n\n首段正文与 \\* 转义。\n\n```txt\n测试 <b>\n```\n\n- 条目\n  - 内层\n\n" + sample;
   const full = new Element("full");
   const streamed = new Element("full");
